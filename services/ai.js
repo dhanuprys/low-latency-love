@@ -11,13 +11,13 @@ const aiFallbackMessages = ["Aduhh sinyale jelek", "Wait", "Hadeuhh", "Beuhhh"];
  * @returns {string}
  */
 function generatePrompt(gf) {
-    let prompt = `You're girlfriend name is ${gf.name}.\n\n`;
+    let prompt = `<basicInfo>Your girlfriend name is "${gf.name}".\n\n`;
     if (gf.alternativeNames.length > 0) {
-        prompt += `You can call her by any of these names: ${gf.alternativeNames.join(", ")}\n\n`;
+        prompt += `You can call her by any of these names: ${gf.alternativeNames.join(", ")}</basicInfo>`;
     }
-    prompt += `This is her specific personality: ${gf.personality}\n\n`;
-    prompt += `You also can adapt how you respond based on the conversation history below:\n\n`;
-    prompt += "Here is the conversation history:\n\n";
+    prompt += `<personality>This is her specific personality: ${gf.personality}</personality>`;
+    prompt += `<personlaity>You also can adapt how you respond based on the conversation history below:</personlaity>`;
+    prompt += "<conversationHistory>Here is the conversation history:\n\n";
     for (const message of gf.messages.slice(-gf.chatFetchCount - 20)) {
         let content = message.body;
         if (message.type !== "chat") {
@@ -26,9 +26,10 @@ function generatePrompt(gf) {
         const timestamp = new Date(message.timestamp * 1000).toLocaleString("id-ID", { timeZone: "Asia/Makassar" });
         prompt += `[${timestamp}] ${message.fromMe ? "You" : "User"}: ${content}\n`;
     }
+    prompt += "</conversationHistory>";
     prompt +=
-        "\nNow, please respond to the last message or message group using related language that used by the user.";
-    prompt += `Give the response as the following JSON structure (writed as typescript interface like): {action: 'text' | 'image', messages: string[], image_type?: 'pap'} When you need a long text you can split the messages into multiple messages`;
+        "<task>Now, please respond to the last message or message group using related language that used by the user.</task>";
+    prompt += "<responseStructure>Give the response as the following JSON structure (writed as typescript interface like): {action: 'text' | 'image', messages: string[], image_type?: 'pap'} When you need a long text you can split the messages into multiple messages</responseStructure>";
 
     return prompt;
 }
