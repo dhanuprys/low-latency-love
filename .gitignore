@@ -1,0 +1,5 @@
+node_modules
+api_keys.json
+.wwebjs_*
+api_keys.json
+gfs.json
